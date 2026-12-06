@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPS Overlay</title>
+<meta name="description" content="A tiny always-on-top FPS counter for Windows with real and custom FPS modes.">
+<style>
+  :root {
+    --bg: #0b0b0c;
+    --panel: #141416;
+    --line: #26262a;
+    --text: #e8e8ea;
+    --muted: #8d8d95;
+    --accent: #00ff66;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  nav { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; }
+  nav .brand { font-weight: 700; letter-spacing: .5px; color: var(--text); }
+  nav .links a { margin-left: 18px; color: var(--muted); font-size: 14px; }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { padding: 80px 0 56px; text-align: center; }
+  .fps {
+    font-family: Consolas, "SF Mono", Menlo, monospace;
+    font-size: clamp(56px, 12vw, 104px);
+    font-weight: 700;
+    color: var(--accent);
+    text-shadow: 0 0 28px rgba(0,255,102,.35);
+    line-height: 1;
+  }
+  .hero h1 { margin: 20px 0 10px; font-size: clamp(26px, 5vw, 40px); }
+  .hero p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; font-size: 18px; }
+  .btn {
+    display: inline-block; padding: 12px 24px; border-radius: 8px;
+    font-weight: 600; margin: 4px;
+  }
+  .btn.primary { background: var(--accent); color: #04140a; }
+  .btn.primary:hover { text-decoration: none; filter: brightness(1.1); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { text-decoration: none; background: var(--panel); }
+
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 20px; font-size: 26px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  ol { padding-left: 20px; }
+  ol li { margin-bottom: 10px; }
+  code, pre {
+    font-family: Consolas, "SF Mono", Menlo, monospace;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  }
+  code { padding: 2px 6px; font-size: 14px; }
+  pre { padding: 14px 16px; overflow-x: auto; font-size: 14px; }
+  .note { color: var(--muted); font-size: 14px; }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">FPS Overlay</span>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/Nurikaaduk/fps-overlay">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="fps" id="demo">144 FPS</div>
+    <h1>A tiny FPS counter that stays out of your way</h1>
+    <p>Always-on-top, click-through and fully configurable. Show your real frame rate, or set a custom number.</p>
+    <a class="btn primary" href="https://github.com/Nurikaaduk/fps-overlay/releases/latest">Download for Windows</a>
+    <a class="btn ghost" href="https://github.com/Nurikaaduk/fps-overlay">View source</a>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card"><h3>Always on top</h3><p>A borderless overlay that floats above your other windows and lets clicks pass through.</p></div>
+      <div class="card"><h3>Real FPS mode</h3><p>Reads the frame rate of any program through PresentMon.</p></div>
+      <div class="card"><h3>Custom FPS mode</h3><p>Display a number you choose, with optional random jitter so it looks natural.</p></div>
+      <div class="card"><h3>Settings window</h3><p>Change mode, size, color, opacity and position. Your choices are saved automatically.</p></div>
+      <div class="card"><h3>Lightweight</h3><p>A single small <code>.exe</code> with no installer and no background services.</p></div>
+      <div class="card"><h3>Open source</h3><p>Plain Python and tkinter. Read it, change it, build it yourself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <ol>
+      <li>Download <code>FPS_Overlay.exe</code> from the <a href="https://github.com/Nurikaaduk/fps-overlay/releases/latest">latest release</a>.</li>
+      <li>Run it. The overlay appears in the top-left corner and the settings window opens.</li>
+      <li>For real FPS, download <a href="https://github.com/GameTechDev/PresentMon">PresentMon</a>, then set its path and your game's process name (for example <code>game.exe</code>) in Settings.</li>
+      <li>To quit, click <b>Quit app</b> in Settings, or end <code>FPS_Overlay.exe</code> in Task Manager.</li>
+    </ol>
+
+    <h3>Build it yourself</h3>
+    <pre>git clone https://github.com/Nurikaaduk/fps-overlay.git
+cd REPO
+build_exe.bat</pre>
+    <p class="note">Requires Python 3.8+. The finished program is created at <code>dist\FPS_Overlay.exe</code>.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Why does Real mode show "FPS*" or nothing?</summary>
+      <p>Without PresentMon configured, the overlay can only measure its own refresh rate, which is marked with an asterisk. Set the PresentMon path and process name in Settings.</p>
+    </details>
+    <details>
+      <summary>It doesn't show over my game.</summary>
+      <p>Some fullscreen-exclusive games hide overlays. Try borderless-windowed mode.</p>
+    </details>
+    <details>
+      <summary>My antivirus flags the .exe.</summary>
+      <p>Programs packaged with PyInstaller sometimes trigger false positives. You can build it from source to verify what it does.</p>
+    </details>
+    <details>
+      <summary>Does it work on macOS or Linux?</summary>
+      <p>The overlay itself runs anywhere tkinter does, but click-through and PresentMon are Windows-only.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">FPS Overlay &middot; <a href="https://github.com/Nurikaaduk/fps-overlay">GitHub</a></div>
+</footer>
+
+<script>
+  // Little live demo of the counter in the hero
+  var el = document.getElementById("demo"), v = 144;
+  setInterval(function () {
+    v += (144 + (Math.random() * 8 - 4) - v) * 0.5;
+    el.textContent = Math.round(v) + " FPS";
+  }, 250);
+</script>
+</body>
+</html>
